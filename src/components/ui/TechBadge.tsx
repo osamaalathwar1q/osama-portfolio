@@ -12,10 +12,10 @@ export const TechBadge: React.FC<TechBadgeProps> = ({
   size = "sm",
 }) => {
   const variants = {
-    cyan: "bg-cyan-950/40 text-cyan-300 border-cyan-500/30 hover:border-cyan-400",
-    blue: "bg-blue-950/40 text-blue-300 border-blue-500/30 hover:border-blue-400",
-    purple: "bg-purple-950/40 text-purple-300 border-purple-500/30 hover:border-purple-400",
-    default: "bg-slate-800/60 text-slate-300 border-slate-700 hover:border-slate-500",
+    cyan: "bg-[#EEF2E8] text-[#3F4D2F] border-[#87966A]/35 hover:border-[#596B3F]/60",
+    blue: "bg-[#F7F8F4] text-[#596B3F] border-[#87966A]/30 hover:border-[#596B3F]/50",
+    purple: "bg-[#EEF2E8] text-[#3F4D2F] border-[#596B3F]/30 hover:border-[#3F4D2F]/60",
+    default: "bg-[#F7F8F4] text-[#697064] border-[#E9ECE5] hover:border-[#87966A]/50 hover:text-[#20251D]",
   };
 
   const sizes = {

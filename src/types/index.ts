@@ -32,3 +32,23 @@ export interface ProfileInfo {
   location: string;
   profileImagePath: string;
 }
+
+export interface FieldTraining {
+  id: string;
+  imageFileName: string;
+  publicImagePath: string;
+  title: string;
+  englishSubtitle: string;
+  organization: string;
+  organizationEn: string;
+  trainingType: string;
+  field: string;
+  location: string;
+  periodStart: string;
+  periodEnd: string;
+  totalHours: string;
+  certificateNumber: string;
+  issueDate: string;
+  description: string;
+  topics: string[];
+}

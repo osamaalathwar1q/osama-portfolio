@@ -11,7 +11,7 @@ export interface SocialLink {
 export const contactInfo = {
   fullName: "Osama Ahmed Mohammed",
   fullNameArabic: "أسامة أحمد محمد عثمان",
-  title: "Software Engineer & Team Leader",
+  title: "AI & Automation Engineer",
   company: "Founder of AFAQ CODE",
   email: "osamaahmedmohammed26@gmail.com",
   whatsappNumber: "+967778144907",
@@ -19,6 +19,7 @@ export const contactInfo = {
   telegramPersonalUrl: "https://t.me/OAMO7",
   telegramChannelUrl: "https://t.me/AfaqCode",
   githubUrl: "https://github.com/osamaalathwar1q",
+  huggingFaceUrl: "https://huggingface.co/osamaalathwari",
   linkedinUrl: "https://www.linkedin.com/in/osama-ahmed-mohammed-othman-82395225b",
   instagramUrl: "https://www.instagram.com/oa_a3q",
   companyInstagramUrl: "https://www.instagram.com/afaq.ac",
@@ -61,6 +62,15 @@ export const socialLinks: SocialLink[] = [
     label: "@osamaalathwar1q",
     category: "social",
     colorHex: "#f0f6fc",
+  },
+  {
+    id: "huggingface",
+    name: "Hugging Face",
+    url: contactInfo.huggingFaceUrl,
+    iconName: "huggingface",
+    label: "@osamaalathwari",
+    category: "social",
+    colorHex: "#FFD21E",
   },
   {
     id: "linkedin",

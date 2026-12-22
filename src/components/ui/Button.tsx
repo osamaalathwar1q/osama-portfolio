@@ -22,17 +22,17 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center gap-2.5 font-medium rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#06B6D4] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+    "inline-flex items-center justify-center gap-2.5 font-medium rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#596B3F] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 
   const variants = {
     primary:
-      "bg-gradient-to-r from-[#2563EB] to-[#06B6D4] text-white shadow-lg shadow-[#2563EB]/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98]",
+      "bg-[#596B3F] text-white shadow-md shadow-[#3F4D2F]/15 hover:bg-[#3F4D2F] hover:shadow-lg hover:shadow-[#3F4D2F]/20 hover:scale-[1.02] active:scale-[0.98]",
     secondary:
-      "bg-slate-800/80 text-slate-100 hover:bg-slate-700/80 border border-slate-700/60 hover:border-slate-500 hover:scale-[1.02] active:scale-[0.98]",
+      "bg-[#F7F8F4] text-[#20251D] hover:bg-[#E9ECE5] border border-[#E9ECE5] hover:border-[#87966A]/60 hover:scale-[1.02] active:scale-[0.98]",
     outline:
-      "border border-[#06B6D4]/40 text-[#06B6D4] hover:bg-[#06B6D4]/10 hover:border-[#06B6D4] hover:scale-[1.02] active:scale-[0.98]",
+      "border border-[#596B3F]/40 text-[#3F4D2F] hover:bg-[#596B3F]/10 hover:border-[#596B3F] hover:scale-[1.02] active:scale-[0.98]",
     glass:
-      "glass-panel text-slate-200 hover:text-white hover:bg-slate-800/80 border-slate-700/50 hover:border-cyan-500/40 hover:scale-[1.02] active:scale-[0.98]",
+      "bg-white text-[#20251D] hover:text-[#3F4D2F] hover:bg-[#F7F8F4] border border-[#E9ECE5] hover:border-[#87966A]/60 shadow-sm hover:scale-[1.02] active:scale-[0.98]",
   };
 
   const sizes = {

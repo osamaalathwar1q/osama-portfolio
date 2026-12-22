@@ -12,7 +12,7 @@ const cairo = Cairo({
 const siteUrl = "https://afaqcodesystem.42web.io";
 
 export const viewport: Viewport = {
-  themeColor: "#080B12",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "أسامة أحمد محمد | مهندس برمجيات ومؤسس AFAQ CODE",
+    default: "أسامة أحمد محمد | مهندس الذكاء الاصطناعي والأتمتة ومؤسس AFAQ CODE",
     template: "%s | أسامة أحمد محمد",
   },
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_YE",
     url: siteUrl,
-    title: "أسامة أحمد محمد | مهندس برمجيات ومؤسس AFAQ CODE",
+    title: "أسامة أحمد محمد | مهندس الذكاء الاصطناعي والأتمتة ومؤسس AFAQ CODE",
     description:
       "معرض الأعمال والشهادات للمهندس أسامة أحمد - حلول برمجية متكاملة (Web, Mobile, Desktop Systems, AI Automation).",
     siteName: "أسامة أحمد - Portfolio",
@@ -61,13 +61,13 @@ export const metadata: Metadata = {
         url: "/images/p.png",
         width: 1200,
         height: 630,
-        alt: "أسامة أحمد محمد عثمان - Software Engineer",
+        alt: "أسامة أحمد محمد عثمان - AI & Automation Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "أسامة أحمد محمد | مهندس برمجيات ومؤسس AFAQ CODE",
+    title: "أسامة أحمد محمد | مهندس الذكاء الاصطناعي والأتمتة ومؤسس AFAQ CODE",
     description:
       "الموقع الشخصي ومعرض الأعمال والأنظمة البرمجية للمهندس أسامة أحمد عثمان.",
     images: ["/images/p.png"],
@@ -99,7 +99,7 @@ export default function RootLayout({
         "@id": `${siteUrl}/#person`,
         name: "Osama Ahmed Mohammed Othman",
         alternateName: "أسامة أحمد محمد عثمان",
-        jobTitle: "Software Engineer & Team Leader",
+        jobTitle: "AI & Automation Engineer",
         worksFor: {
           "@type": "Organization",
           name: "AFAQ CODE",
@@ -111,6 +111,7 @@ export default function RootLayout({
         telephone: "+967778144907",
         sameAs: [
           "https://github.com/osamaalathwar1q",
+          "https://huggingface.co/osamaalathwari",
           "https://www.linkedin.com/in/osama-ahmed-mohammed-othman-82395225b",
           "https://www.instagram.com/oa_a3q",
           "https://www.instagram.com/afaq.ac",
@@ -129,7 +130,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#080B12] text-[#E5E7EB] font-sans antialiased selection:bg-[#2563EB]/30 selection:text-[#06B6D4]">
+      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#20251D] font-sans antialiased selection:bg-[#596B3F]/15 selection:text-[#3F4D2F]">
         {children}
       </body>
     </html>

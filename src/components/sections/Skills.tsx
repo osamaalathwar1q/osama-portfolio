@@ -1,171 +1,260 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { SectionTitle } from "../ui/SectionTitle";
 import { GlassCard } from "../ui/GlassCard";
-import { Code, Server, Smartphone, Monitor, Cpu, Wrench, Sparkles, CheckCircle } from "lucide-react";
+import {
+  BrainCircuit,
+  Workflow,
+  Smartphone,
+  Code2,
+  Database,
+  Wrench,
+  CheckCircle,
+} from "lucide-react";
 
 interface SkillCategory {
   id: string;
   name: string;
+  shortLabel: string;
+  subtitle: string;
   icon: React.ReactNode;
-  skills: { name: string; level: string; iconName?: string }[];
+  featured?: boolean;
+  skills: string[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
-    id: "frontend",
-    name: "تطوير الواجهات (Frontend)",
-    icon: <Code className="h-5 w-5 text-cyan-400" />,
+    id: "ai-agents",
+    name: "AI & Artificial Intelligence",
+    shortLabel: "AI",
+    subtitle: "الذكاء الاصطناعي ووكلاء الذكاء الاصطناعي",
+    icon: <BrainCircuit className="h-5 w-5 text-[#3F4D2F]" />,
+    featured: true,
     skills: [
-      { name: "Next.js 16", level: "متقدم جـداً" },
-      { name: "React 19", level: "متقدم" },
-      { name: "TypeScript", level: "متقدم" },
-      { name: "Tailwind CSS v4", level: "خبير" },
-      { name: "JavaScript (ES6+)", level: "خبير" },
-      { name: "HTML5 / CSS3", level: "خبير" },
+      "Artificial Intelligence (AI)",
+      "AI Agents Development",
+      "AI Integration",
+      "AI-Powered Software Development",
+      "Prompt Engineering",
+      "Local AI Models",
+      "LM Studio",
     ],
   },
   {
-    id: "backend",
-    name: "الأنظمة الخلفية (Backend)",
-    icon: <Server className="h-5 w-5 text-blue-400" />,
+    id: "automation",
+    name: "Automation & Integration",
+    shortLabel: "Automation",
+    subtitle: "الأتمتة وتكامل الأنظمة",
+    icon: <Workflow className="h-5 w-5 text-[#596B3F]" />,
+    featured: true,
     skills: [
-      { name: "PHP", level: "متقدم" },
-      { name: "REST APIs Architecture", level: "خبير" },
-      { name: "MySQL Database", level: "متقدم" },
-      { name: "Node.js Basics", level: "متوسط" },
-      { name: "API Security & Auth", level: "متقدم" },
+      "Workflow Automation",
+      "n8n",
+      "Business Process Automation",
+      "API Integration",
+      "REST APIs",
+      "System Integration",
     ],
   },
   {
-    id: "mobile",
-    name: "تطبيقات الهواتف (Mobile)",
-    icon: <Smartphone className="h-5 w-5 text-cyan-300" />,
+    id: "app-web",
+    name: "Application & Web Development",
+    shortLabel: "App & Web",
+    subtitle: "تطوير التطبيقات والويب",
+    icon: <Smartphone className="h-5 w-5 text-[#596B3F]" />,
     skills: [
-      { name: "Flutter Framework", level: "خبير" },
-      { name: "Dart Language", level: "خبير" },
-      { name: "Bloc State Management", level: "متقدم جـداً" },
-      { name: "SQLite Local DB", level: "متقدم" },
-      { name: "Mobile Clean Architecture", level: "متقدم" },
+      "Flutter",
+      "Dart",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive Web Design",
+      "Web Development",
+      "Mobile Application Development",
     ],
   },
   {
-    id: "desktop",
-    name: "أنظمة المكتب (Desktop ERP)",
-    icon: <Monitor className="h-5 w-5 text-[#2563EB]" />,
+    id: "software",
+    name: "Software Development",
+    shortLabel: "Software",
+    subtitle: "تطوير البرمجيات والبرمجة",
+    icon: <Code2 className="h-5 w-5 text-[#596B3F]" />,
     skills: [
-      { name: "C# (.NET)", level: "خبير" },
-      { name: "WinForms Architecture", level: "خبير" },
-      { name: "Microsoft SQL Server", level: "متقدم جـداً" },
-      { name: "ERP & Inventory Logic", level: "خبير" },
-      { name: "Report Building", level: "متقدم" },
+      "C#",
+      "Object-Oriented Programming (OOP)",
+      "Software Development",
+      "Desktop Application Development",
     ],
   },
   {
-    id: "ai",
-    name: "الذكاء الاصطناعي والأتمتة",
-    icon: <Cpu className="h-5 w-5 text-purple-400" />,
+    id: "database",
+    name: "Database & Data Management",
+    shortLabel: "Database",
+    subtitle: "قواعد البيانات وإدارة البيانات",
+    icon: <Database className="h-5 w-5 text-[#596B3F]" />,
     skills: [
-      { name: "Generative AI Concepts", level: "متقدم" },
-      { name: "AI Agents & Tooling", level: "متقدم" },
-      { name: "Prompt Engineering", level: "خبير" },
-      { name: "Workflow Automation", level: "متقدم" },
+      "Microsoft SQL Server",
+      "SQL",
+      "Database Design",
+      "Database Management",
+      "Data Integration",
     ],
   },
   {
     id: "tools",
-    name: "أدوات التطوير (Tools)",
-    icon: <Wrench className="h-5 w-5 text-[#06B6D4]" />,
+    name: "Development Tools",
+    shortLabel: "Tools",
+    subtitle: "أدوات التطوير والاختبار",
+    icon: <Wrench className="h-5 w-5 text-[#596B3F]" />,
     skills: [
-      { name: "Git & GitHub", level: "خبير" },
-      { name: "VS Code", level: "خبير" },
-      { name: "Visual Studio Enterprise", level: "متقدم جـداً" },
-      { name: "Postman API Testing", level: "متقدم" },
+      "Git",
+      "GitHub",
+      "Visual Studio",
+      "Visual Studio Code",
+      "Postman",
+      "API Testing",
+      "Version Control",
     ],
   },
 ];
 
+const SkillGroupCard: React.FC<{ cat: SkillCategory }> = ({ cat }) => (
+  <GlassCard
+    glowColor={cat.featured ? "cyan" : "blue"}
+    className={`flex flex-col space-y-5 ${
+      cat.featured
+        ? "border-[#596B3F]/40 bg-[#F7F8F4] shadow-md shadow-[#3F4D2F]/8"
+        : "border-[#E9ECE5] bg-white"
+    }`}
+  >
+    <div className="flex items-start justify-between gap-3 border-b border-[#E9ECE5] pb-4">
+      <div className="flex items-center gap-3 min-w-0">
+        <div
+          className={`p-2.5 rounded-xl border shrink-0 ${
+            cat.featured
+              ? "bg-white border-[#87966A]/45"
+              : "bg-[#EEF2E8] border-[#87966A]/25"
+          }`}
+        >
+          {cat.icon}
+        </div>
+        <div className="min-w-0">
+          <h3
+            dir="ltr"
+            className="text-base sm:text-lg font-bold text-[#20251D] leading-snug text-right"
+          >
+            {cat.name}
+          </h3>
+          <p className="text-xs text-[#697064] mt-0.5">{cat.subtitle}</p>
+        </div>
+      </div>
+
+      {cat.featured && (
+        <span className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-[#87966A]/45 text-[#3F4D2F]">
+          التخصص الأساسي
+        </span>
+      )}
+    </div>
+
+    <div dir="ltr" className="flex flex-wrap gap-2.5 pt-1">
+      {cat.skills.map((skill) => (
+        <span
+          key={skill}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border ${
+            cat.featured
+              ? "bg-white border-[#87966A]/35 text-[#20251D] hover:border-[#596B3F] hover:bg-[#EEF2E8]/60"
+              : "bg-[#F7F8F4] border-[#E9ECE5] text-[#20251D] hover:border-[#87966A]/60 hover:bg-[#EEF2E8]/40"
+          }`}
+        >
+          <CheckCircle
+            className={`h-3.5 w-3.5 shrink-0 ${
+              cat.featured ? "text-[#3F4D2F]" : "text-[#596B3F]"
+            }`}
+          />
+          <span>{skill}</span>
+        </span>
+      ))}
+    </div>
+  </GlassCard>
+);
+
 export const Skills = () => {
   const [activeTab, setActiveTab] = useState<string>("all");
 
-  const filteredCategories =
-    activeTab === "all"
-      ? skillCategories
-      : skillCategories.filter((cat) => cat.id === activeTab);
+  const featuredCategories = skillCategories.filter((cat) => cat.featured);
+  const secondaryCategories = skillCategories.filter((cat) => !cat.featured);
+  const selectedCategory = skillCategories.find((cat) => cat.id === activeTab);
 
   return (
-    <section id="skills" className="relative py-24 bg-[#05070C] overflow-hidden">
-      {/* Glow Backdrop */}
-      <div className="pointer-events-none absolute left-1/3 top-1/4 h-96 w-96 rounded-full bg-cyan-600/10 blur-[140px]" />
+    <section id="skills" className="relative py-24 bg-white overflow-hidden">
+      {/* Subtle Ambient Olive Glow */}
+      <div className="pointer-events-none absolute left-1/3 top-1/4 h-96 w-96 rounded-full bg-[#87966A]/10 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle
           badge="القدرات والتقنيات"
           title="الترسانة البرمجية والمهارات التقنية"
-          subtitle="تقنيات حديثة وأدوات احترافية أعتمد عليها في بناء مختلف الأنظمة والتطبيقات البرمجية"
+          subtitle="مجموعات مهارات منظمة تركز على الذكاء الاصطناعي والأتمتة، إلى جانب هندسة البرمجيات وتطوير التطبيقات والأنظمة"
         />
 
         {/* Category Filters */}
         <div className="flex flex-wrap justify-center items-center gap-2 mb-12">
           <button
             onClick={() => setActiveTab("all")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
               activeTab === "all"
-                ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20"
-                : "bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white"
+                ? "bg-[#596B3F] text-white shadow-md shadow-[#3F4D2F]/15"
+                : "bg-[#F7F8F4] border border-[#E9ECE5] text-[#697064] hover:text-[#20251D] hover:border-[#87966A]/60"
             }`}
           >
             الكل
           </button>
-          {skillCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveTab(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                activeTab === cat.id
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20"
-                  : "bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white"
-              }`}
-            >
-              {cat.icon}
-              <span>{cat.name.split(" ")[0]}</span>
-            </button>
-          ))}
+          {skillCategories.map((cat) => {
+            const isActive = activeTab === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveTab(cat.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "bg-[#596B3F] text-white shadow-md shadow-[#3F4D2F]/15 [&>svg]:text-white"
+                    : cat.featured
+                    ? "bg-[#EEF2E8] border border-[#87966A]/45 text-[#3F4D2F] hover:border-[#596B3F]"
+                    : "bg-[#F7F8F4] border border-[#E9ECE5] text-[#697064] hover:text-[#20251D] hover:border-[#87966A]/60"
+                }`}
+              >
+                {cat.icon}
+                <span dir="ltr">{cat.shortLabel}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Skills Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((cat) => (
-            <GlassCard key={cat.id} glowColor="cyan" className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
-                <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                  {cat.icon}
-                </div>
-                <h3 className="text-lg font-bold text-white">{cat.name}</h3>
-              </div>
+        {/* Skills Cards Layout */}
+        {activeTab === "all" ? (
+          <div className="space-y-6">
+            {/* Primary Specialization Row: AI & Automation */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {featuredCategories.map((cat) => (
+                <SkillGroupCard key={cat.id} cat={cat} />
+              ))}
+            </div>
 
-              <div className="grid grid-cols-1 gap-2.5 pt-1">
-                {cat.skills.map((skill, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/30 hover:bg-slate-800/50 transition-all duration-200"
-                  >
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-cyan-400 shrink-0" />
-                      <span className="text-sm font-medium text-slate-200">{skill.name}</span>
-                    </div>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-cyan-400">
-                      {skill.level}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </GlassCard>
-          ))}
-        </div>
-
+            {/* Supporting Engineering Groups */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {secondaryCategories.map((cat) => (
+                <SkillGroupCard key={cat.id} cat={cat} />
+              ))}
+            </div>
+          </div>
+        ) : (
+          selectedCategory && (
+            <div className="max-w-3xl mx-auto">
+              <SkillGroupCard cat={selectedCategory} />
+            </div>
+          )
+        )}
       </div>
     </section>
   );
