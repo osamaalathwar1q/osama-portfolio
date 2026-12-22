@@ -31,12 +31,12 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
       className={`flex flex-col mb-12 sm:mb-16 ${alignment[align]}`}
     >
       {badge && (
-        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-blue-500/10 border border-blue-500/20 text-[#06B6D4] mb-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#06B6D4] animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#EEF2E8] border border-[#87966A]/35 text-[#3F4D2F] mb-3">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#596B3F]" />
           {badge}
         </span>
       )}
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#20251D] tracking-tight">
         {title.split(" ").map((word, idx) => (
           <span key={idx} className={idx === 1 ? "gradient-text px-1.5 inline-block" : ""}>
             {word}{" "}
@@ -44,7 +44,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
         ))}
       </h2>
       {subtitle && (
-        <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-400 font-normal leading-relaxed">
+        <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#697064] font-normal leading-relaxed">
           {subtitle}
         </p>
       )}

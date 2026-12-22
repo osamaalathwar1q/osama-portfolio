@@ -28,10 +28,10 @@ export const Certificates = () => {
       : certificatesData.filter((c) => c.category === activeCategory);
 
   return (
-    <section id="certificates" className="relative py-24 bg-[#05070C] overflow-hidden">
-      {/* Ambient Glow Backdrops */}
-      <div className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#06B6D4]/10 blur-[140px]" />
-      <div className="pointer-events-none absolute right-10 bottom-10 h-96 w-96 rounded-full bg-blue-600/10 blur-[140px]" />
+    <section id="certificates" className="relative py-24 bg-[#F7F8F4] overflow-hidden border-t border-[#E9ECE5]">
+      {/* Subtle Ambient Olive Glows */}
+      <div className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#87966A]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute right-10 bottom-10 h-96 w-96 rounded-full bg-[#596B3F]/6 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle
@@ -46,10 +46,10 @@ export const Certificates = () => {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 activeCategory === cat.id
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20"
-                  : "bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white"
+                  ? "bg-[#596B3F] text-white shadow-md shadow-[#3F4D2F]/15"
+                  : "bg-[#F7F8F4] border border-[#E9ECE5] text-[#697064] hover:text-[#20251D] hover:border-[#87966A]/60"
               }`}
             >
               {cat.label}
